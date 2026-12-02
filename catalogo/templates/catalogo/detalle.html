@@ -1,0 +1,48 @@
+{% extends 'catalogo/base.html' %}
+{% load formato %}
+{% load static %}
+{% block title %}{{ t.nombre }} · Tablas Extremas{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Inicio</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'catalogo' %}">Catálogo</a></li>
+    <li class="breadcrumb-item active">{{ t.nombre }}</li>
+  </ol></nav>
+  <div class="row g-4">
+        <div class="col-md-6">
+      {% if t.imagen %}
+        <img src="{% static 'catalogo/img/'|add:t.imagen %}" class="foto-detalle shadow-sm" alt="{{ t.nombre }}">
+      {% else %}
+        <div class="ph ph-grande ph-{{ t.categoria }}"><i class="bi bi-lightning-charge-fill"></i></div>
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <span class="badge text-bg-primary">{{ t.modalidad }}</span>
+      <h1 class="mt-2">{{ t.nombre }}</h1>
+      <p class="display-6 fw-bold">{{ t.precio|clp }}</p>
+      <p>{{ t.descripcion }}</p>
+      <table class="table">
+        <tr><th>Marca</th><td>{{ t.marca }}</td></tr>
+        <tr><th>Categoría</th><td>{{ t.categoria }}</td></tr>
+        <tr><th>Talla</th><td>{{ t.talla }}</td></tr>
+        <tr><th>Origen</th><td>{{ t.origen }}</td></tr>
+        <tr><th>Ideal para</th><td>{{ t.modalidad }}</td></tr>
+        <tr><th>Valoración</th><td><i class="bi bi-star-fill text-warning"></i> {{ t.valoracion }} / 5</td></tr>
+        <tr><th>Disponibilidad</th><td>
+          {% if t.stock == 0 %}<span class="text-danger">Agotado</span>
+          {% elif t.stock <= 3 %}<span class="text-warning">Quedan solo {{ t.stock }}</span>
+          {% else %}<span class="text-success">{{ t.stock }} en stock</span>{% endif %}
+        </td></tr>
+      </table>
+      <form method="post" action="{% url 'carrito_agregar' t.id %}">{% csrf_token %}
+        <button class="btn btn-warning btn-lg" {% if t.stock == 0 %}disabled{% endif %}><i class="bi bi-cart-plus"></i> Agregar al carrito</button>
+      </form>
+    </div>
+  </div>
+  {% if relacionadas %}
+  <h3 class="mt-5 mb-3">Más de {{ t.categoria }}</h3>
+  <div class="row row-cols-1 row-cols-md-3 g-4">{% for t in relacionadas %}{% include 'catalogo/_card.html' %}{% endfor %}</div>
+  {% endif %}
+</div>
+{% endblock %}

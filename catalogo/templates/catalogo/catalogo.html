@@ -1,0 +1,43 @@
+{% extends 'catalogo/base.html' %}
+{% load formato %}
+{% block title %}{{ titulo }} · Tablas Extremas{% endblock %}
+{% block content %}
+<header class="hero py-4"><div class="container"><h1 class="fw-bold mb-0">{{ titulo }}</h1></div></header>
+<div class="container py-4">
+  <form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3"><label class="form-label small">Categoría</label>
+        <select name="categoria" class="form-select">
+          <option value="">Todas</option>
+          {% for slug, datos in categorias.items %}<option value="{{ slug }}" {% if f.categoria == slug %}selected{% endif %}>{{ datos.0 }}</option>{% endfor %}
+        </select></div>
+      <div class="col-md-3"><label class="form-label small">Modalidad</label>
+        <select name="modalidad" class="form-select">
+          <option value="">Todas</option>
+          {% for m in modalidades %}<option {% if f.modalidad == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select></div>
+      <div class="col-md-2"><label class="form-label small">Origen</label>
+        <select name="origen" class="form-select">
+          <option value="">Todos</option>
+          <option value="Nacional" {% if f.origen == 'Nacional' %}selected{% endif %}>Nacional</option>
+          <option value="Importada" {% if f.origen == 'Importada' %}selected{% endif %}>Importada</option>
+        </select></div>
+      <div class="col-md-2"><label class="form-label small">Ordenar</label>
+        <select name="orden" class="form-select">
+          <option value="">Normal</option>
+          <option value="precio" {% if f.orden == 'precio' %}selected{% endif %}>Menor precio</option>
+          <option value="-precio" {% if f.orden == '-precio' %}selected{% endif %}>Mayor precio</option>
+        </select></div>
+      <div class="col-md-2 d-grid"><button class="btn btn-dark">Filtrar</button></div>
+    </div>
+  </form>
+
+  <p class="text-muted">{{ cantidad }} tabla{{ cantidad|pluralize }} encontrada{{ cantidad|pluralize }}
+    {% if cantidad %}· Precio promedio: <strong>{{ promedio|clp }}</strong>{% endif %}</p>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for t in tablas %}{% include 'catalogo/_card.html' %}
+    {% empty %}<p class="text-muted">No hay tablas con esos filtros.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

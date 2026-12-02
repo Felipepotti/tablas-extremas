@@ -1,0 +1,58 @@
+/* ===== Tablas Extremas · estilos.css ===== */
+
+/* ===== Tablas Extremas · estilos.css ===== */
+
+/* Cabecera */
+.hero { background: linear-gradient(135deg, #0d1b2a, #1b4965); color: #fff; }
+
+/* Tarjetas */
+.card-tabla { transition: transform .15s, box-shadow .15s; }
+.card-tabla:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important; }
+
+/* Bloque de color cuando la tabla NO tiene foto */
+.ph { height: 260px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff; }
+.ph-Skate { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.ph-Surf { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.ph-Snowboard { background: linear-gradient(135deg, #94a3b8, #6366f1); }
+.ph-grande { height: 460px; font-size: 6rem; border-radius: .5rem; }
+
+/* ===== FOTOS =====
+   Fondo blanco parejo para todas las fotos:
+   - el contenedor es blanco
+   - "multiply" hace que el blanco de la foto se funda con el fondo
+   - "brightness" convierte los grises muy claros (#f0f0f0, #f6f6f6) en blanco puro */
+
+/* Foto en la tarjeta (inicio y catálogo) */
+.foto-tarjeta {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;        /* la tabla se ve entera, sin recortes */
+  object-position: center;
+  background: #fff;
+  padding: .5rem;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06);   /* sube a 1.08 si aún se nota el gris */
+  border-radius: .375rem .375rem 0 0;
+}
+
+/* Foto grande en la página de detalle */
+.foto-detalle {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06);
+  border-radius: .5rem;
+}
+
+/* En el detalle la foto va sobre una tarjeta blanca */
+.caja-foto { background: #fff; border-radius: .5rem; }
+
+/* En celulares las fotos del detalle son más bajas */
+@media (max-width: 576px) {
+  .foto-detalle, .ph-grande { height: 300px; }
+}

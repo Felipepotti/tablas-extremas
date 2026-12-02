@@ -1,0 +1,44 @@
+{% extends 'catalogo/base.html' %}
+{% load formato %}
+{% block title %}Carrito · Tablas Extremas{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4"><i class="bi bi-cart3"></i> Tu carrito</h1>
+  {% if lineas %}
+  <div class="row g-4">
+    <div class="col-lg-8"><div class="card shadow-sm"><div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Tabla</th><th>Precio</th><th style="width:130px">Cantidad</th><th class="text-end">Subtotal</th><th></th></tr></thead>
+        <tbody>
+        {% for l in lineas %}
+          <tr>
+            <td><a href="{% url 'detalle' l.tabla.id %}" class="fw-semibold text-decoration-none">{{ l.tabla.nombre }}</a>
+              <div class="small text-muted">{{ l.tabla.marca }} · {{ l.tabla.categoria }} · {{ l.tabla.modalidad }} · Talla {{ l.tabla.talla }} · {{ l.tabla.origen }}</div></td>
+            <td>{{ l.tabla.precio|clp }}</td>
+            <td><form method="post" action="{% url 'carrito_actualizar' l.tabla.id %}" class="d-flex gap-1">{% csrf_token %}
+              <input type="number" name="cantidad" value="{{ l.cantidad }}" min="0" max="{{ l.tabla.stock }}" class="form-control form-control-sm">
+              <button class="btn btn-sm btn-outline-secondary" title="Actualizar"><i class="bi bi-check2"></i></button></form></td>
+            <td class="text-end fw-bold">{{ l.subtotal|clp }}</td>
+            <td class="text-end"><form method="post" action="{% url 'carrito_quitar' l.tabla.id %}">{% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" title="Quitar"><i class="bi bi-trash"></i></button></form></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div></div></div>
+    <div class="col-lg-4"><div class="card shadow-sm"><div class="card-body">
+      <h5>Resumen</h5>
+      <div class="d-flex justify-content-between fs-4 fw-bold my-3"><span>Total</span><span>{{ total|clp }}</span></div>
+      <a href="{{ wa }}" target="_blank" class="btn btn-success w-100 mb-2"><i class="bi bi-whatsapp"></i> Finalizar por WhatsApp</a>
+      <form method="post" action="{% url 'carrito_vaciar' %}">{% csrf_token %}<button class="btn btn-outline-secondary w-100">Vaciar carrito</button></form>
+    </div></div></div>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <p class="display-1 text-muted"><i class="bi bi-cart-x"></i></p>
+    <p class="lead">Tu carrito está vacío.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-dark">Ver catálogo</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

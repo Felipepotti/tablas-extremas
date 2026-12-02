@@ -1,0 +1,27 @@
+{% load formato %}
+{% load static %}
+<div class="col">
+  <div class="card card-tabla h-100 shadow-sm">
+     {% if t.imagen %}
+      <img src="{% static 'catalogo/img/'|add:t.imagen %}" class="foto-tarjeta" alt="{{ t.nombre }}">
+    {% else %}
+      <div class="ph ph-{{ t.categoria }}"><i class="bi bi-lightning-charge-fill"></i></div>
+    {% endif %}
+    <div class="card-body">
+      <div class="d-flex justify-content-between mb-1">
+        <span class="badge text-bg-primary">{{ t.modalidad }}</span>
+        {% if t.origen == 'Nacional' %}<span class="badge text-bg-success">Nacional</span>
+        {% else %}<span class="badge text-bg-secondary">Importada</span>{% endif %}
+      </div>
+      <h5 class="card-title mb-0">{{ t.nombre }}</h5>
+      <p class="text-muted small mb-2">{{ t.marca }} · Talla {{ t.talla }}</p>
+      <p class="fs-5 fw-bold mb-1">{{ t.precio|clp }}</p>
+      {% if t.stock == 0 %}<span class="text-danger small">Agotado</span>
+      {% elif t.stock <= 3 %}<span class="text-warning small">¡Últimas {{ t.stock }} unidades!</span>
+      {% else %}<span class="text-success small">En stock</span>{% endif %}
+    </div>
+    <div class="card-footer bg-white border-0">
+      <a href="{% url 'detalle' t.id %}" class="btn btn-outline-dark w-100 stretched-link">Ver detalle</a>
+    </div>
+  </div>
+</div>
